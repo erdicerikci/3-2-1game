@@ -284,7 +284,6 @@
       color: #fff;
     }
 
-    /* Oyun Üst Bilgi Çubuğu */
     .game-header {
       display: flex;
       align-items: center;
@@ -343,7 +342,6 @@
       background: linear-gradient(90deg, var(--danger), var(--warning));
     }
 
-    /* 3-2-1 Takım Seçim & Ortak Oyuncu Alanı */
     .arena-card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -440,7 +438,6 @@
       50% { opacity: 1; transform: scale(1.2); }
     }
 
-    /* 5-4-3-2-1 Sıralı Aşama Tasarımı */
     .stepper-row {
       display: flex;
       align-items: center;
@@ -546,7 +543,6 @@
       color: #fde68a;
     }
 
-    /* Tahmin Giriş Kutusu */
     .guess-box {
       position: relative;
       background: var(--panel);
@@ -583,7 +579,7 @@
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      max-height: 230px;
+      max-height: 240px;
       overflow-y: auto;
       z-index: 60;
       margin-bottom: 6px;
@@ -626,7 +622,6 @@
       color: #e2e8f0;
     }
 
-    /* Oyun Sonu / Özet Paneli */
     .summary-panel {
       display: none;
       background: var(--panel);
@@ -654,7 +649,6 @@
       line-height: 1.45;
     }
 
-    /* Liderlik Tablosu */
     .table-wrap {
       overflow-x: auto;
     }
@@ -683,7 +677,6 @@
       font-weight: 800;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -707,7 +700,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* 1v1 & Bot Düello Barı */
     .duel-banner {
       display: flex;
       align-items: center;
@@ -855,7 +847,6 @@
           </div>
         </div>
 
-        <!-- Sadece 3-2-1 Tekli modunda aktif eşleşme tipi ayarı -->
         <div class="input-group" id="pairTypeGroup">
           <label>3-2-1 Eşleşme Modu</label>
           <div class="pill-row" id="pairTypePills">
@@ -879,8 +870,18 @@
         <div class="card-title">
           <span>2. Çoklu Oyuncu Odası (3-2-1 1v1 Düello)</span>
         </div>
+
+        <div class="input-group">
+          <label>Maç Round Sayısı</label>
+          <div class="pill-row" id="multiRoundPills">
+            <button class="pill" data-val="5" onclick="selectMultiRounds(5, this)">5 Round</button>
+            <button class="pill active" data-val="7" onclick="selectMultiRounds(7, this)">7 Round (Önerilen)</button>
+            <button class="pill" data-val="10" onclick="selectMultiRounds(10, this)">10 Round</button>
+          </div>
+        </div>
+
         <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
-          Oda kurduktan sonra 2. oyuncu odaya katıldığında her iki oyuncu da kendi gizli takımını 3 harf yazarak seçer; 3-2-1 sayımının ardından iki takım aynı anda açılır.
+          Oda kurduktan sonra 2. oyuncu odaya katıldığında her iki oyuncu da kendi gizli takımını seçer; 3-2-1 sayımının ardından iki takım aynı anda açılır.
         </p>
         <div class="grid-2">
           <div>
@@ -911,7 +912,7 @@
     <section id="roomLobbyScreen" class="screen">
       <div class="card" style="max-width: 540px; margin: auto; width: 100%; text-align: center;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span class="pill" id="roomRoundBadge">Round 1 / 3</span>
+          <span class="pill" id="roomRoundBadge">Round 1 / 7</span>
           <span class="pill" id="roomStateBadge" style="color: var(--gold);">Bekliyor</span>
         </div>
         <h2 style="margin-bottom: 6px;">3-2-1 Çoklu Oyuncu Düellosu</h2>
@@ -933,9 +934,8 @@
           </div>
         </div>
 
-        <!-- Gizli Takım Seçim Kutusu (En az 3 harf) -->
         <div id="secretTeamPicker" style="display: none; text-align: left; background: var(--panel-2); border: 1px solid var(--border); padding: 14px; border-radius: 14px; margin-bottom: 14px; position: relative;">
-          <label for="secretTeamInput">Gizli Takımını Seç (En az 3 harf yaz — Rakip göremez)</label>
+          <label for="secretTeamInput">Gizli Takımını Seç (En az 2 harf yaz — Rakip göremez)</label>
           <div style="display: flex; gap: 8px; margin-top: 6px;">
             <input type="text" id="secretTeamInput" placeholder="Örn: Gal, Rea, Int, Ars..." autocomplete="off" />
             <button class="btn btn-accent" id="roomReadyBtn" onclick="confirmSecretTeam()">Hazır!</button>
@@ -983,7 +983,7 @@
         <span class="pill" style="color: var(--gold);" id="singlePickBadge">Round 1 / 3 • Kulüp + Kulüp</span>
         <h2 style="text-align: center; font-size: 1.3rem;" id="singlePickTitle">Kendi Takımını Seç</h2>
         <p style="color: var(--muted); font-size: 0.9rem; text-align: center; max-width: 480px;" id="singlePickDesc">
-          Bir kulüp adı yaz (en az 3 harf). Sen seçtiğinde Bot da kendi kulübünü aynı anda açacak ve ortak futbolcuyu bulma yarışı başlayacak!
+          Bir kulüp adı yaz (en az 2 harf). Sen seçtiğinde Bot da kendi kulübünü aynı anda açacak ve ortak futbolcuyu bulma yarışı başlayacak!
         </p>
         <div class="team-select-box">
           <div style="display: flex; gap: 8px;">
@@ -1055,7 +1055,7 @@
       <div class="guess-box" id="guessBoxContainer" style="display: none;">
         <div id="autocompleteList" class="autocomplete-list"></div>
         <div class="guess-actions">
-          <input type="text" id="playerGuessInput" placeholder="Futbolcu adını yaz (en az 3 harf)..." autocomplete="off" />
+          <input type="text" id="playerGuessInput" placeholder="Futbolcu adını yaz (örn: Odegaard, Salah, Hagi)..." autocomplete="off" />
           <button class="btn btn-accent" id="submitGuessBtn" onclick="submitCurrentGuess()">Tahmin Et</button>
         </div>
       </div>
@@ -1116,7 +1116,7 @@
       user: { username: 'Misafir', tip: 'Misafir', isLoggedIn: false },
       mode: 'tekli',           // 'tekli' (3-2-1 vs Bot), 'coklu' (3-2-1 1v1), '54321'
       difficulty: 'Kolay',     // 'Kolay' | 'Orta' | 'Zor'
-      pairType: 'club_club',   // 'club_club' (Kulüp + Kulüp) | 'club_nation' (Kulüp + Milli Takım)
+      pairType: 'club_club',   // 'club_club' | 'club_nation'
       league: 'ALL',           // 'ALL' | 'AVRUPA' | 'SUPER_LIG'
       players: [],
       clubIndex: new Map(),
@@ -1134,7 +1134,6 @@
       timerInterval: null,
       botTimeout: null,
       gameEnded: false,
-      // 3-2-1 Bot Maçı Durumu
       botMatch: {
         round: 1,
         maxRounds: 3,
@@ -1145,17 +1144,15 @@
         history: []
       },
       commonPair: null,
-      // 5-4-3-2-1 Sıralı Aşamalar (5 -> 4 -> 3 -> 2 -> 1)
       stages54321: [],
       currentStageIdx: 0,
       stageTransitioning: false,
-      // Autocomplete seçimleri
       selectedSuggestion: null,
       selectedSingleTeam: null,
-      // 1v1 Çoklu Oyuncu
       room: {
         code: null,
         rol: null,
+        maxRounds: 7,
         pollInterval: null,
         lastRoundStarted: 0,
         lastState: null,
@@ -1171,29 +1168,22 @@
     ];
 
     const EUROPE_TOP_50 = [
-      // Premier League (11)
       'Manchester City', 'Manchester United', 'Liverpool', 'Arsenal', 'Chelsea',
       'Tottenham Hotspur', 'Newcastle United', 'Aston Villa', 'West Ham United',
       'Everton', 'Leicester City',
-      // La Liga (9)
       'Real Madrid', 'Barcelona', 'Atlético Madrid', 'Sevilla', 'Valencia',
       'Villarreal', 'Real Sociedad', 'Athletic Bilbao', 'Real Betis',
-      // Serie A (8)
       'Juventus', 'Inter', 'AC Milan', 'Napoli', 'AS Roma',
       'Lazio', 'Atalanta', 'Fiorentina',
-      // Bundesliga (7)
       'Bayern Münih', 'Borussia Dortmund', 'Bayer Leverkusen', 'RB Leipzig',
       'Eintracht Frankfurt', 'Borussia Mönchengladbach', 'VfL Wolfsburg',
-      // Ligue 1 (6)
       'Paris Saint-Germain', 'Olympique Marseille', 'Olympique Lyon',
       'AS Monaco', 'LOSC Lille', 'OGC Nice',
-      // Portekiz, Hollanda, İskoçya, Ukrayna (9)
       'Benfica', 'Porto', 'Sporting CP',
       'Ajax', 'PSV Eindhoven', 'Feyenoord',
       'Celtic', 'Rangers', 'Shakhtar Donetsk'
     ];
 
-    // Kolay Bot için en popüler dünya devleri ve milli takımlar
     const EASY_GIANT_CLUBS = new Set([
       'Galatasaray', 'Fenerbahçe', 'Beşiktaş', 'Trabzonspor',
       'Real Madrid', 'Barcelona', 'Atlético Madrid',
@@ -1215,73 +1205,88 @@
     const YOUTH_SUFFIX_REGEX = /\s+(?:U-?\d{2}|Yth\.?|Yt\.?|You\.?|Youth|Jugend|Jgd\.?|Altyap[ıi]|Reserves?|Res\.?|Amateurs?|Futuro|Castilla|Next\s*Gen|II|III|IV|[BC])$/i;
     const JONG_PREFIX_REGEX = /^Jong\s+/i;
 
-    const CLUB_ALIAS_MAP = new Map([
-      ['besiktas jk', 'Beşiktaş'], ['besiktas', 'Beşiktaş'],
-      ['galatasaray sk', 'Galatasaray'], ['galatasaray', 'Galatasaray'],
-      ['fenerbahce sk', 'Fenerbahçe'], ['fenerbahce', 'Fenerbahçe'],
-      ['trabzonspor', 'Trabzonspor'], ['trabzonspor as', 'Trabzonspor'],
-      ['istanbul basaksehir fk', 'İstanbul Başakşehir'], ['istanbul basaksehir', 'İstanbul Başakşehir'], ['medipol basaksehir', 'İstanbul Başakşehir'], ['basaksehir', 'İstanbul Başakşehir'],
-      ['konyaspor', 'Konyaspor'], ['torku konyaspor', 'Konyaspor'], ['ittifak holding konyaspor', 'Konyaspor'],
-      ['antalyaspor', 'Antalyaspor'], ['fraport tav antalyaspor', 'Antalyaspor'],
-      ['sivasspor', 'Sivasspor'], ['demir grup sivasspor', 'Sivasspor'], ['ems yapi sivasspor', 'Sivasspor'],
-      ['alanyaspor', 'Alanyaspor'], ['corendon alanyaspor', 'Alanyaspor'],
-      ['kasimpasa', 'Kasımpaşa'], ['kasimpasa sk', 'Kasımpaşa'],
-      ['goztepe', 'Göztepe'], ['goztepe sk', 'Göztepe'],
-      ['altay', 'Altay'], ['altay sk', 'Altay'], ['altay izmir', 'Altay'],
+    // Kurumsal kulüp unvanlarını temizleyen genel kalıplar
+    const CORPORATE_SUFFIX_REGEX = /\s+(?:Jimnastik\s+Kul[üu]b[üu]|Spor\s+Kul[üu]b[üu]|Futbol\s+Kul[üu]b[üu]|Futbol\s+A\.?\s*[ŞS]\.?|Sportif\s+A\.?\s*[ŞS]\.?|A\.?\s*[ŞS]\.?|J\.?\s*K\.?|S\.?\s*K\.?|F\.?\s*K\.?|Club\s+de\s+F[úu]tbol|Futbol\s+Club|Football\s+Club|S\.?\s*A\.?\s*D\.?)$/i;
+    const CORPORATE_PREFIX_REGEX = /^(?:Associazione\s+Calcio|Societ[àa]\s+Sportiva(?:\s+Calcio)?|Fu[ßs]ball-?Club|Sport-?Club|Verein\s+f[üu]r\s+Leibes[üu]bungen|Futebol\s+Clube(?:\s+do)?|Sport\s+Lisboa\s+e|Sporting\s+Clube\s+de)\s+/i;
 
+    const CLUB_ALIAS_MAP = new Map([
+      // Süper Lig & Türkiye Kulüpleri
+      ['besiktas', 'Beşiktaş'], ['besiktas jk', 'Beşiktaş'], ['besiktas jimnastik kulubu', 'Beşiktaş'], ['besiktas a s', 'Beşiktaş'], ['besiktas futbol', 'Beşiktaş'],
+      ['galatasaray', 'Galatasaray'], ['galatasaray sk', 'Galatasaray'], ['galatasaray spor kulubu', 'Galatasaray'], ['galatasaray a s', 'Galatasaray'],
+      ['fenerbahce', 'Fenerbahçe'], ['fenerbahce sk', 'Fenerbahçe'], ['fenerbahce spor kulubu', 'Fenerbahçe'], ['fenerbahce a s', 'Fenerbahçe'],
+      ['trabzonspor', 'Trabzonspor'], ['trabzonspor as', 'Trabzonspor'], ['trabzonspor kulubu', 'Trabzonspor'], ['trabzonspor sportif', 'Trabzonspor'],
+      ['istanbul basaksehir', 'İstanbul Başakşehir'], ['istanbul basaksehir fk', 'İstanbul Başakşehir'], ['istanbul basaksehir futbol kulubu', 'İstanbul Başakşehir'], ['medipol basaksehir', 'İstanbul Başakşehir'], ['rams basaksehir', 'İstanbul Başakşehir'], ['basaksehir', 'İstanbul Başakşehir'],
+      ['konyaspor', 'Konyaspor'], ['konyaspor kulubu', 'Konyaspor'], ['torku konyaspor', 'Konyaspor'], ['ittifak holding konyaspor', 'Konyaspor'], ['tumosan konyaspor', 'Konyaspor'],
+      ['antalyaspor', 'Antalyaspor'], ['antalyaspor kulubu', 'Antalyaspor'], ['fraport tav antalyaspor', 'Antalyaspor'], ['bitexen antalyaspor', 'Antalyaspor'],
+      ['sivasspor', 'Sivasspor'], ['sivasspor kulubu', 'Sivasspor'], ['demir grup sivasspor', 'Sivasspor'], ['ems yapi sivasspor', 'Sivasspor'], ['net global sivasspor', 'Sivasspor'],
+      ['alanyaspor', 'Alanyaspor'], ['alanyaspor kulubu', 'Alanyaspor'], ['corendon alanyaspor', 'Alanyaspor'], ['aytemiz alanyaspor', 'Alanyaspor'],
+      ['kasimpasa', 'Kasımpaşa'], ['kasimpasa sk', 'Kasımpaşa'], ['kasimpasa spor kulubu', 'Kasımpaşa'],
+      ['goztepe', 'Göztepe'], ['goztepe sk', 'Göztepe'], ['goztepe spor kulubu', 'Göztepe'],
+      ['altay', 'Altay'], ['altay sk', 'Altay'], ['altay spor kulubu', 'Altay'], ['altay izmir', 'Altay'],
+      ['bursaspor', 'Bursaspor'], ['bursaspor kulubu', 'Bursaspor'],
+      ['mke ankaragucu', 'MKE Ankaragücü'], ['ankaragucu', 'MKE Ankaragücü'],
+      ['genclerbirligi', 'Gençlerbirliği'], ['genclerbirligi sk', 'Gençlerbirliği'], ['genclerbirligi spor kulubu', 'Gençlerbirliği'],
+      ['caykur rizespor', 'Çaykur Rizespor'], ['rizespor', 'Çaykur Rizespor'],
+      ['adana demirspor', 'Adana Demirspor'], ['adana demirspor kulubu', 'Adana Demirspor'],
+      ['gaziantep fk', 'Gaziantep FK'], ['gaziantep futbol kulubu', 'Gaziantep FK'], ['gaziantepspor', 'Gaziantepspor'],
+      ['hatayspor', 'Hatayspor'], ['atakas hatayspor', 'Hatayspor'],
+      ['kayserispor', 'Kayserispor'], ['mondihome kayserispor', 'Kayserispor'], ['yukatel kayserispor', 'Kayserispor'],
+      ['samsunspor', 'Samsunspor'], ['yilport samsunspor', 'Samsunspor'],
+
+      // Avrupa Devleri
       ['manchester city', 'Manchester City'], ['manchester city fc', 'Manchester City'], ['man city', 'Manchester City'],
       ['manchester united', 'Manchester United'], ['manchester united fc', 'Manchester United'], ['man utd', 'Manchester United'],
       ['liverpool', 'Liverpool'], ['liverpool fc', 'Liverpool'],
       ['arsenal', 'Arsenal'], ['arsenal fc', 'Arsenal'],
       ['chelsea', 'Chelsea'], ['chelsea fc', 'Chelsea'],
-      ['tottenham hotspur', 'Tottenham Hotspur'], ['tottenham', 'Tottenham Hotspur'],
-      ['newcastle united', 'Newcastle United'], ['newcastle', 'Newcastle United'],
+      ['tottenham hotspur', 'Tottenham Hotspur'], ['tottenham', 'Tottenham Hotspur'], ['tottenham hotspur fc', 'Tottenham Hotspur'],
+      ['newcastle united', 'Newcastle United'], ['newcastle', 'Newcastle United'], ['newcastle united fc', 'Newcastle United'],
       ['aston villa', 'Aston Villa'], ['aston villa fc', 'Aston Villa'],
-      ['west ham united', 'West Ham United'], ['west ham', 'West Ham United'],
+      ['west ham united', 'West Ham United'], ['west ham', 'West Ham United'], ['west ham united fc', 'West Ham United'],
       ['everton', 'Everton'], ['everton fc', 'Everton'],
-      ['leicester city', 'Leicester City'], ['leicester', 'Leicester City'],
+      ['leicester city', 'Leicester City'], ['leicester', 'Leicester City'], ['leicester city fc', 'Leicester City'],
 
-      ['real madrid', 'Real Madrid'], ['real madrid cf', 'Real Madrid'],
-      ['barcelona', 'Barcelona'], ['fc barcelona', 'Barcelona'],
+      ['real madrid', 'Real Madrid'], ['real madrid cf', 'Real Madrid'], ['real madrid club de futbol', 'Real Madrid'],
+      ['barcelona', 'Barcelona'], ['fc barcelona', 'Barcelona'], ['futbol club barcelona', 'Barcelona'],
       ['atletico madrid', 'Atlético Madrid'], ['atletico de madrid', 'Atlético Madrid'], ['club atletico de madrid', 'Atlético Madrid'],
-      ['sevilla', 'Sevilla'], ['sevilla fc', 'Sevilla'],
-      ['valencia', 'Valencia'], ['valencia cf', 'Valencia'],
-      ['villarreal', 'Villarreal'], ['villarreal cf', 'Villarreal'],
-      ['real sociedad', 'Real Sociedad'],
+      ['sevilla', 'Sevilla'], ['sevilla fc', 'Sevilla'], ['sevilla futbol club', 'Sevilla'],
+      ['valencia', 'Valencia'], ['valencia cf', 'Valencia'], ['valencia club de futbol', 'Valencia'],
+      ['villarreal', 'Villarreal'], ['villarreal cf', 'Villarreal'], ['villarreal club de futbol', 'Villarreal'],
+      ['real sociedad', 'Real Sociedad'], ['real sociedad de futbol', 'Real Sociedad'],
       ['athletic bilbao', 'Athletic Bilbao'], ['athletic club', 'Athletic Bilbao'], ['athletic club de bilbao', 'Athletic Bilbao'],
       ['real betis', 'Real Betis'], ['real betis balompie', 'Real Betis'],
 
-      ['juventus', 'Juventus'], ['juventus fc', 'Juventus'],
-      ['inter', 'Inter'], ['inter milan', 'Inter'], ['fc internazionale', 'Inter'], ['internazionale', 'Inter'], ['fc internazionale milano', 'Inter'],
-      ['ac milan', 'AC Milan'], ['milan', 'AC Milan'],
-      ['napoli', 'Napoli'], ['ssc napoli', 'Napoli'],
-      ['as roma', 'AS Roma'], ['roma', 'AS Roma'],
-      ['lazio', 'Lazio'], ['ss lazio', 'Lazio'],
-      ['atalanta', 'Atalanta'], ['atalanta bc', 'Atalanta'],
+      ['juventus', 'Juventus'], ['juventus fc', 'Juventus'], ['juventus football club', 'Juventus'],
+      ['inter', 'Inter'], ['inter milan', 'Inter'], ['fc internazionale', 'Inter'], ['internazionale', 'Inter'], ['fc internazionale milano', 'Inter'], ['football club internazionale milano', 'Inter'],
+      ['ac milan', 'AC Milan'], ['milan', 'AC Milan'], ['associazione calcio milan', 'AC Milan'],
+      ['napoli', 'Napoli'], ['ssc napoli', 'Napoli'], ['societa sportiva calcio napoli', 'Napoli'],
+      ['as roma', 'AS Roma'], ['roma', 'AS Roma'], ['associazione sportiva roma', 'AS Roma'],
+      ['lazio', 'Lazio'], ['ss lazio', 'Lazio'], ['societa sportiva lazio', 'Lazio'],
+      ['atalanta', 'Atalanta'], ['atalanta bc', 'Atalanta'], ['atalanta bergamasca calcio', 'Atalanta'],
       ['fiorentina', 'Fiorentina'], ['acf fiorentina', 'Fiorentina'],
 
-      ['bayern munih', 'Bayern Münih'], ['fc bayern munchen', 'Bayern Münih'], ['fc bayern munich', 'Bayern Münih'], ['bayern munich', 'Bayern Münih'], ['bayern munchen', 'Bayern Münih'],
-      ['borussia dortmund', 'Borussia Dortmund'], ['bv 09 borussia dortmund', 'Borussia Dortmund'],
+      ['bayern munih', 'Bayern Münih'], ['fc bayern munchen', 'Bayern Münih'], ['fc bayern munich', 'Bayern Münih'], ['bayern munich', 'Bayern Münih'], ['bayern munchen', 'Bayern Münih'], ['fussball club bayern munchen', 'Bayern Münih'],
+      ['borussia dortmund', 'Borussia Dortmund'], ['bv 09 borussia dortmund', 'Borussia Dortmund'], ['ballspielverein borussia 09 dortmund', 'Borussia Dortmund'],
       ['bayer leverkusen', 'Bayer Leverkusen'], ['bayer 04 leverkusen', 'Bayer Leverkusen'],
-      ['rb leipzig', 'RB Leipzig'],
+      ['rb leipzig', 'RB Leipzig'], ['rasenballsport leipzig', 'RB Leipzig'],
       ['eintracht frankfurt', 'Eintracht Frankfurt'],
-      ['borussia monchengladbach', 'Borussia Mönchengladbach'], ['borussia mgladbach', 'Borussia Mönchengladbach'], ['bor. monchengladbach', 'Borussia Mönchengladbach'],
+      ['borussia monchengladbach', 'Borussia Mönchengladbach'], ['borussia mgladbach', 'Borussia Mönchengladbach'], ['bor monchengladbach', 'Borussia Mönchengladbach'],
       ['vfl wolfsburg', 'VfL Wolfsburg'], ['wolfsburg', 'VfL Wolfsburg'],
 
-      ['paris saint-germain', 'Paris Saint-Germain'], ['paris saint germain', 'Paris Saint-Germain'], ['psg', 'Paris Saint-Germain'], ['paris sg', 'Paris Saint-Germain'],
+      ['paris saint germain', 'Paris Saint-Germain'], ['psg', 'Paris Saint-Germain'], ['paris sg', 'Paris Saint-Germain'], ['paris saint germain fc', 'Paris Saint-Germain'], ['paris saint germain football club', 'Paris Saint-Germain'],
       ['olympique marseille', 'Olympique Marseille'], ['olympique de marseille', 'Olympique Marseille'], ['marseille', 'Olympique Marseille'],
       ['olympique lyon', 'Olympique Lyon'], ['olympique lyonnais', 'Olympique Lyon'], ['lyon', 'Olympique Lyon'],
       ['as monaco', 'AS Monaco'], ['monaco', 'AS Monaco'],
       ['losc lille', 'LOSC Lille'], ['lille', 'LOSC Lille'], ['lille osc', 'LOSC Lille'],
       ['ogc nice', 'OGC Nice'], ['nice', 'OGC Nice'],
 
-      ['benfica', 'Benfica'], ['sl benfica', 'Benfica'],
-      ['porto', 'Porto'], ['fc porto', 'Porto'],
+      ['benfica', 'Benfica'], ['sl benfica', 'Benfica'], ['sport lisboa e benfica', 'Benfica'],
+      ['porto', 'Porto'], ['fc porto', 'Porto'], ['futebol clube do porto', 'Porto'],
       ['sporting cp', 'Sporting CP'], ['sporting lisbon', 'Sporting CP'], ['sporting clube de portugal', 'Sporting CP'],
-      ['ajax', 'Ajax'], ['afc ajax', 'Ajax'], ['ajax amsterdam', 'Ajax'],
+      ['ajax', 'Ajax'], ['afc ajax', 'Ajax'], ['ajax amsterdam', 'Ajax'], ['amsterdamsche football club ajax', 'Ajax'],
       ['psv eindhoven', 'PSV Eindhoven'], ['psv', 'PSV Eindhoven'],
       ['feyenoord', 'Feyenoord'], ['feyenoord rotterdam', 'Feyenoord'],
-      ['celtic', 'Celtic'], ['celtic fc', 'Celtic'],
+      ['celtic', 'Celtic'], ['celtic fc', 'Celtic'], ['the celtic football club', 'Celtic'],
       ['rangers', 'Rangers'], ['rangers fc', 'Rangers'],
       ['shakhtar donetsk', 'Shakhtar Donetsk'], ['fc shakhtar donetsk', 'Shakhtar Donetsk'], ['fk shakhtar donetsk', 'Shakhtar Donetsk']
     ]);
@@ -1316,7 +1321,7 @@
       'nigeria': { country: 'Nijerya', demonym: 'Nijeryalı' },
       'nijerya': { country: 'Nijerya', demonym: 'Nijeryalı' },
       'ivory coast': { country: 'Fildişi Sahili', demonym: 'Fildişili' },
-      "cote d'ivoire": { country: 'Fildişi Sahili', demonym: 'Fildişili' },
+      'cote d ivoire': { country: 'Fildişi Sahili', demonym: 'Fildişili' },
       'fildisi sahili': { country: 'Fildişi Sahili', demonym: 'Fildişili' },
       'senegal': { country: 'Senegal', demonym: 'Senegalli' },
       'cameroon': { country: 'Kamerun', demonym: 'Kamerunlu' },
@@ -1340,7 +1345,7 @@
       'usa': { country: 'ABD', demonym: 'ABD\'li' },
       'japan': { country: 'Japonya', demonym: 'Japon' },
       'japonya': { country: 'Japonya', demonym: 'Japon' },
-      'korea, south': { country: 'Güney Kore', demonym: 'Güney Koreli' },
+      'korea south': { country: 'Güney Kore', demonym: 'Güney Koreli' },
       'south korea': { country: 'Güney Kore', demonym: 'Güney Koreli' },
       'sweden': { country: 'İsveç', demonym: 'İsveçli' },
       'isvec': { country: 'İsveç', demonym: 'İsveçli' },
@@ -1369,7 +1374,7 @@
       'ireland': { country: 'İrlanda', demonym: 'İrlandalı' },
       'irlanda': { country: 'İrlanda', demonym: 'İrlandalı' },
       'bosnia and herzegovina': { country: 'Bosna-Hersek', demonym: 'Bosnalı' },
-      'bosna-hersek': { country: 'Bosna-Hersek', demonym: 'Bosnalı' },
+      'bosna hersek': { country: 'Bosna-Hersek', demonym: 'Bosnalı' },
       'montenegro': { country: 'Karadağ', demonym: 'Karadağlı' },
       'north macedonia': { country: 'Kuzey Makedonya', demonym: 'Makedon' },
       'albania': { country: 'Arnavutluk', demonym: 'Arnavut' },
@@ -1382,6 +1387,8 @@
     };
 
     const FALLBACK_PLAYERS = [
+      { n: "Martin Ødegaard", m: "Norway", c: ["Strømsgodset", "Real Madrid", "Heerenveen", "Vitesse", "Real Sociedad", "Arsenal"], s: 1, l: ["La Liga", "Premier League"] },
+      { n: "Alexander Sørloth", m: "Norway", c: ["Rosenborg", "Midtjylland", "Crystal Palace", "Trabzonspor", "RB Leipzig", "Real Sociedad", "Villarreal", "Atlético Madrid"], s: 1, l: ["Premier League", "Bundesliga", "La Liga", "Trendyol Süper Lig"] },
       { n: "Hakan Şükür", m: "Turkey", c: ["Sakaryaspor", "Bursaspor", "Galatasaray", "Torino", "Inter", "Parma"], s: 1, l: ["Serie A", "Trendyol Süper Lig"] },
       { n: "Alex de Souza", m: "Brazil", c: ["Coritiba", "Palmeiras", "Flamengo", "Cruzeiro", "Parma", "Fenerbahçe"], s: 1, l: ["Serie A", "Trendyol Süper Lig"] },
       { n: "Mesut Özil", m: "Germany", c: ["Schalke 04", "Werder Bremen", "Real Madrid", "Arsenal", "Fenerbahçe", "İstanbul Başakşehir"], s: 1, l: ["Bundesliga", "La Liga", "Premier League", "Trendyol Süper Lig"] },
@@ -1400,7 +1407,7 @@
     ];
 
     /* =========================================================================
-       BAŞLANGIÇ & 3 AYRI VERİTABANI YÜKLEME (efsaneler + players + guncel)
+       BAŞLANGIÇ & METİN / KULÜP NORMALİZASYONU
        ========================================================================= */
     window.addEventListener('DOMContentLoaded', async () => {
       restoreSession();
@@ -1432,15 +1439,57 @@
       showToast(val ? 'Apps Script API URL kaydedildi.' : 'API URL temizlendi (yerel mod).');
     }
 
+    /**
+     * Unicode NFD'nin parçalamadığı Ø, Æ, Œ, ß, Ł, Đ, Þ harflerini,
+     * Türkçe karakterleri ve noktalama işaretlerini tekilleştirir.
+     */
     function normalizeText(str) {
       return String(str || '')
         .replace(/[\u200b-\u200f\u202a-\u202e\ufeff]/g, '')
         .toLowerCase()
-        .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
-        .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+        .replace(/[øǿ]/g, 'o')
+        .replace(/[æǽ]/g, 'ae')
+        .replace(/œ/g, 'oe')
+        .replace(/[ßẞ]/g, 'ss')
+        .replace(/ł/g, 'l')
+        .replace(/[đð]/g, 'd')
+        .replace(/þ/g, 'th')
+        .replace(/ğ/g, 'g')
+        .replace(/ü/g, 'u')
+        .replace(/ş/g, 's')
+        .replace(/ı/g, 'i')
+        .replace(/ö/g, 'o')
+        .replace(/ç/g, 'c')
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/['’`]/g, '')
+        .replace(/[-./]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
+    }
+
+    // Kjær -> kjaer yanında 'kjar' yazımlarını da yakalamak için ikincil anahtar
+    function normalizeLoose(str) {
+      return normalizeText(str).replace(/ae/g, 'a').replace(/oe/g, 'o');
+    }
+
+    function levenshteinDistance(a, b) {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+      if (Math.abs(a.length - b.length) > 3) return 99;
+
+      const dp = Array.from({ length: a.length + 1 }, (_, i) => i);
+      for (let j = 1; j <= b.length; j++) {
+        let prev = dp[0];
+        dp[0] = j;
+        for (let i = 1; i <= a.length; i++) {
+          const temp = dp[i];
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i] = Math.min(dp[i] + 1, dp[i - 1] + 1, prev + cost);
+          prev = temp;
+        }
+      }
+      return dp[a.length];
     }
 
     function getNationMeta(rawNation) {
@@ -1468,6 +1517,13 @@
         .trim();
       if (!c) return '';
 
+      // 1. Önce doğrudan alias kontrolü
+      const initialNorm = normalizeText(c);
+      if (CLUB_ALIAS_MAP.has(initialNorm)) {
+        return CLUB_ALIAS_MAP.get(initialNorm);
+      }
+
+      // 2. U21 / B Takımı / Jong / Rezerv temizliği
       if (!YOUTH_WHITELIST.has(c.toLowerCase())) {
         if (JONG_PREFIX_REGEX.test(c)) {
           c = c.replace(JONG_PREFIX_REGEX, '').trim();
@@ -1481,11 +1537,32 @@
         } while (c !== prev && c.length > 2);
       }
 
-      const norm = normalizeText(c);
-      if (CLUB_ALIAS_MAP.has(norm)) {
-        return CLUB_ALIAS_MAP.get(norm);
+      // 3. Genel kurumsal unvan temizliği (Jimnastik Kulübü, Spor Kulübü, Futbol Kulübü, A.Ş., FC vb.)
+      let stripped = c
+        .replace(CORPORATE_PREFIX_REGEX, '')
+        .replace(CORPORATE_SUFFIX_REGEX, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const normClean = normalizeText(c);
+      if (CLUB_ALIAS_MAP.has(normClean)) {
+        return CLUB_ALIAS_MAP.get(normClean);
       }
-      return c;
+
+      const normStripped = normalizeText(stripped);
+      if (CLUB_ALIAS_MAP.has(normStripped)) {
+        return CLUB_ALIAS_MAP.get(normStripped);
+      }
+
+      return stripped.length >= 2 ? stripped : c;
+    }
+
+    function getClubCoreKey(clubName) {
+      const norm = normalizeText(clubName)
+        .replace(/\b(?:jimnastik kulubu|spor kulubu|futbol kulubu|football club|futbol club|club de futbol|jk|sk|fk|fc|cf|sad|as)\b/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return norm || normalizeText(clubName);
     }
 
     async function fetchJsonFirstAvailable(urls) {
@@ -1510,13 +1587,26 @@
       ]);
 
       const mergedMap = new Map();
-      const canonicalClubByNorm = new Map();
+      const canonicalClubByCore = new Map();
+
+      // Bilinen büyük kulüpleri önceden kanonik isimle kaydet
+      for (const c of [...SUPER_LIG_12, ...EUROPE_TOP_50]) {
+        canonicalClubByCore.set(getClubCoreKey(c), c);
+      }
 
       function unifyClubName(parentClub) {
-        const norm = normalizeText(parentClub);
-        if (!norm) return '';
-        if (canonicalClubByNorm.has(norm)) return canonicalClubByNorm.get(norm);
-        canonicalClubByNorm.set(norm, parentClub);
+        const core = getClubCoreKey(parentClub);
+        if (!core) return '';
+        if (canonicalClubByCore.has(core)) {
+          const existing = canonicalClubByCore.get(core);
+          // Daha kısa/temiz resmi ismi koru (örn. "Beşiktaş" > "Beşiktaş Jimnastik Kulübü")
+          if (parentClub.length < existing.length && !SUPER_LIG_12.includes(existing) && !EUROPE_TOP_50.includes(existing)) {
+            canonicalClubByCore.set(core, parentClub);
+            return parentClub;
+          }
+          return existing;
+        }
+        canonicalClubByCore.set(core, parentClub);
         return parentClub;
       }
 
@@ -1544,7 +1634,8 @@
           let leagues = Array.isArray(item.l) ? item.l : (item.league || item.lig ? [item.league || item.lig] : []);
           leagues = leagues.filter(Boolean);
 
-          const key = `${normalizeText(name)}|${nationMeta.key}`;
+          const normName = normalizeText(name);
+          const key = `${normName}|${nationMeta.key}`;
 
           if (mergedMap.has(key)) {
             const existing = mergedMap.get(key);
@@ -1559,6 +1650,9 @@
             mergedMap.set(key, {
               id: mergedMap.size + 1,
               n: name,
+              norm: normName,
+              loose: normalizeLoose(name),
+              tokens: normName.split(' '),
               m: nationMeta.country,
               mKey: nationMeta.key,
               mDemonym: nationMeta.demonym,
@@ -1614,7 +1708,7 @@
         kind: 'club',
         key: normalizeText(club),
         label: club,
-        sub: `Kulüp`
+        sub: 'Kulüp'
       }));
       const nationEntities = Array.from(nIdx.values())
         .filter(n => n.players.length >= 2)
@@ -1624,7 +1718,7 @@
           key: n.key,
           label: n.country,
           demonym: n.demonym,
-          sub: `Milli Takım`
+          sub: 'Milli Takım'
         }));
       STATE.selectableEntities = [...clubEntities, ...nationEntities];
 
@@ -1690,11 +1784,8 @@
       document.getElementById('singleSettingsCard').style.display = isMulti ? 'none' : 'block';
       document.getElementById('multiSettingsCard').style.display = isMulti ? 'block' : 'none';
       document.getElementById('startGameBtn').style.display = isMulti ? 'none' : 'inline-flex';
-
-      // Eşleşme tipi ayarı yalnızca 3-2-1 tekli modunda görünür
       document.getElementById('pairTypeGroup').style.display = mode === 'tekli' ? 'flex' : 'none';
 
-      // Zorluk başlığı moda göre güncellenir
       const diffLabel = document.getElementById('difficultyGroupLabel');
       const diffBtns = document.querySelectorAll('#difficultyPills .pill');
       if (mode === 'tekli') {
@@ -1712,6 +1803,12 @@
 
     function selectPill(group, value, el) {
       STATE[group] = value;
+      el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function selectMultiRounds(count, el) {
+      STATE.room.maxRounds = Number(count) || 7;
       el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
       el.classList.add('active');
     }
@@ -1865,13 +1962,11 @@
     }
 
     async function handleEndGameButtonClick() {
-      // 2. tıklama: Oyun zaten bitmişse doğrudan ana menüye döner
       if (STATE.gameEnded) {
         returnToMainMenu();
         return;
       }
 
-      // 1. tıklama: Oyunu anında bitirir ve özet ekranını gösterir
       clearAllGameTimers();
       clearInterval(STATE.room.pollInterval);
 
@@ -1942,7 +2037,7 @@
     }
 
     /* =========================================================================
-       MOD 1: 3-2-1 TEKLİ vs BOT (KOLAY / ORTA / ZOR BOT + KULÜP/MİLLİ TAKIM)
+       MOD 1: 3-2-1 TEKLİ vs BOT
        ========================================================================= */
     function updateBotBannerHUD() {
       const m = STATE.botMatch;
@@ -1976,7 +2071,7 @@
       document.getElementById('singlePickTitle').textContent =
         isClubClub ? 'Bir Kulüp Takımı Seç' : 'Kulüp veya Milli Takım Seç';
       document.getElementById('singlePickDesc').textContent = isClubClub
-        ? `En az 3 harf yazarak bir kulüp seç. ${STATE.difficulty} Bot da kendi kulübünü açacak ve ortak futbolcuyu ilk bulan roundu kazanacak!`
+        ? `En az 2 harf yazarak bir kulüp seç. ${STATE.difficulty} Bot da kendi kulübünü açacak ve ortak futbolcuyu ilk bulan roundu kazanacak!`
         : `Kulüp seçersen ${STATE.difficulty} Bot milli takım açar; milli takım seçersen Bot kulüp açar!`;
 
       const inp = document.getElementById('singleUserTeamInput');
@@ -1996,14 +2091,13 @@
       const candidates = [];
 
       if (requiredKind === 'club') {
-        // Kullanıcının seçtiği takım (kulüp veya milli takım) ile ortak oyuncusu olan kulüpleri topla
         const basePlayers = userEntity.kind === 'club'
           ? (STATE.clubIndex.get(userEntity.label) || [])
           : (STATE.nationIndex.get(userEntity.key)?.players || []);
 
         const clubMap = new Map();
         for (const p of basePlayers) {
-          const pKey = `${normalizeText(p.n)}|${p.mKey}`;
+          const pKey = `${p.norm}|${p.mKey}`;
           if (STATE.usedPlayerKeys.has(pKey)) continue;
           for (const c of p.c) {
             if (userEntity.kind === 'club' && c === userEntity.label) continue;
@@ -2028,11 +2122,10 @@
           });
         }
       } else {
-        // Kullanıcı kulüp seçti, Bot milli takım seçecek
         const basePlayers = STATE.clubIndex.get(userEntity.label) || [];
         const nationMap = new Map();
         for (const p of basePlayers) {
-          const pKey = `${normalizeText(p.n)}|${p.mKey}`;
+          const pKey = `${p.norm}|${p.mKey}`;
           if (STATE.usedPlayerKeys.has(pKey)) continue;
           if (!p.mKey || p.mKey === 'unknown') continue;
           if (!nationMap.has(p.mKey)) {
@@ -2060,7 +2153,6 @@
 
       if (candidates.length === 0) return null;
 
-      // Bot zorluğuna göre rakip takım filtresi ve sıralaması
       let pool = candidates;
 
       if (STATE.difficulty === 'Kolay') {
@@ -2079,7 +2171,6 @@
         return pool[Math.floor(Math.random() * pool.length)];
       }
 
-      // Zor Bot: Daha az ortak oyuncusu (1-5) olan zorlayıcı eşleşmeleri tercih eder
       const hardPool = candidates.filter(c => (c.isMajor || c.solCount >= 2) && c.solCount >= 1 && c.solCount <= 5);
       pool = hardPool.length ? hardPool : candidates;
       pool.sort((a, b) => a.solCount - b.solCount);
@@ -2102,12 +2193,12 @@
 
       const entity = (STATE.selectedSingleTeam && allowedPool.includes(STATE.selectedSingleTeam))
         ? STATE.selectedSingleTeam
-        : allowedPool.find(e => normalizeText(e.label) === norm);
+        : allowedPool.find(e => normalizeText(e.label) === norm || getClubCoreKey(e.label) === getClubCoreKey(raw));
 
       if (!entity) {
         showToast(STATE.pairType === 'club_club'
-          ? 'Kulüp + Kulüp modunda en az 3 harf yazarak bir kulüp seçin.'
-          : 'En az 3 harf yazarak listeden bir kulüp veya milli takım seçin.');
+          ? 'Kulüp + Kulüp modunda listeden bir kulüp seçin.'
+          : 'Listeden bir kulüp veya milli takım seçin.');
         return;
       }
 
@@ -2197,11 +2288,11 @@
       let delayMs = overrideDelayMs;
       if (!delayMs) {
         if (STATE.difficulty === 'Kolay') {
-          delayMs = 15000 + Math.random() * 8000; // 15-23 sn
+          delayMs = 15000 + Math.random() * 8000;
         } else if (STATE.difficulty === 'Orta') {
-          delayMs = 9000 + Math.random() * 6000;  // 9-15 sn
+          delayMs = 9000 + Math.random() * 6000;
         } else {
-          delayMs = 5000 + Math.random() * 5000;  // 5-10 sn
+          delayMs = 5000 + Math.random() * 5000;
         }
       }
 
@@ -2211,12 +2302,11 @@
 
         const winProb = STATE.difficulty === 'Kolay' ? 0.55 : (STATE.difficulty === 'Orta' ? 0.78 : 0.94);
         const unusedSolutions = STATE.commonPair.solutions.filter(p => {
-          const pKey = `${normalizeText(p.n)}|${p.mKey}`;
+          const pKey = `${p.norm}|${p.mKey}`;
           return !STATE.usedPlayerKeys.has(pKey);
         });
 
         if (unusedSolutions.length > 0 && Math.random() <= winProb) {
-          // Bot doğru futbolcuyu buldu
           let chosen = unusedSolutions[0];
           if (STATE.difficulty === 'Kolay') {
             const stars = unusedSolutions.filter(p => p.s === 1);
@@ -2226,13 +2316,12 @@
             chosen = unusedSolutions[Math.floor(Math.random() * unusedSolutions.length)];
           }
 
-          const pKey = `${normalizeText(chosen.n)}|${chosen.mKey}`;
+          const pKey = `${chosen.norm}|${chosen.mKey}`;
           STATE.usedPlayerKeys.add(pKey);
           const gained = 40 + Math.max(5, STATE.timeLeft) * 2;
           STATE.botMatch.botScore += gained;
           resolveBotMatchRound('bot', chosen, gained);
         } else {
-          // Bot bulamadı / yanlış tahmin yaptı
           document.getElementById('botThinkingText').textContent = `${STATE.difficulty} Bot tahmin hakkını kaçırdı!`;
           if (STATE.botMatch.userLockedOut) {
             resolveBotMatchRound('both_missed', null, 0);
@@ -2253,7 +2342,7 @@
 
       const { userEntity, aiEntity } = STATE.commonPair;
       const valid = checkPlayerMatchesEntity(player, userEntity) && checkPlayerMatchesEntity(player, aiEntity);
-      const pKey = `${normalizeText(player.n)}|${player.mKey}`;
+      const pKey = `${player.norm}|${player.mKey}`;
 
       if (valid) {
         if (STATE.usedPlayerKeys.has(pKey)) {
@@ -2357,7 +2446,7 @@
     }
 
     /* =========================================================================
-       MOD 3: 5-4-3-2-1 TEKLİ (SIRALI AŞAMALAR: 5 -> 4 -> 3 -> 2 -> 1, HER BİRİ 30 SN)
+       MOD 3: 5-4-3-2-1 TEKLİ
        ========================================================================= */
     function init54321Stages() {
       const candidateClubs = [...getActiveMajorClubs()].sort(() => Math.random() - 0.5);
@@ -2519,7 +2608,7 @@
     function handle54321Guess(player) {
       if (STATE.stageTransitioning) return;
       const stage = STATE.stages54321[STATE.currentStageIdx];
-      const pKey = `${normalizeText(player.n)}|${player.mKey}`;
+      const pKey = `${player.norm}|${player.mKey}`;
 
       if (STATE.usedPlayerKeys.has(pKey)) {
         showToast('Bu futbolcuyu bu oyunda zaten kullandın!');
@@ -2612,7 +2701,7 @@
     }
 
     /* =========================================================================
-       AUTOCOMPLETE (İPUCUSUZ OYUNCU LİSTESİ + MODA GÖRE TAKIM LİSTESİ)
+       AKILLI AUTOCOMPLETE (Ødegaard -> Odegaard, ÇOKLU KELİME & YAZIM TOLERANSI)
        ========================================================================= */
     function bindAutocompleteKeyboard(inputEl, listEl, onSelect) {
       inputEl.addEventListener('keydown', (e) => {
@@ -2648,35 +2737,72 @@
       });
     }
 
+    function searchPlayersSmart(rawQuery, limit = 12) {
+      const q = normalizeText(rawQuery);
+      const qLoose = normalizeLoose(rawQuery);
+      if (q.length < 2) return [];
+
+      const qTokens = q.split(' ').filter(Boolean);
+      const scored = [];
+
+      for (const p of STATE.players) {
+        let matchScore = 0;
+
+        if (p.norm === q || p.loose === qLoose) {
+          matchScore = 100;
+        } else if (p.norm.startsWith(q) || p.loose.startsWith(qLoose)) {
+          matchScore = 85;
+        } else if (p.tokens.some(t => t.startsWith(q) || normalizeLoose(t).startsWith(qLoose))) {
+          matchScore = 75;
+        } else if (p.norm.includes(q) || p.loose.includes(qLoose)) {
+          matchScore = 60;
+        } else if (qTokens.length > 1 && qTokens.every(qt => p.tokens.some(pt => pt.startsWith(qt) || pt.includes(qt)))) {
+          matchScore = 55;
+        }
+
+        if (matchScore > 0) {
+          scored.push({ player: p, score: matchScore + (p.s ? 5 : 0) });
+        }
+      }
+
+      // Doğrudan eşleşme azsa (örn. "odegard", "lewandoski", "gundogan"), yazım hatası toleransı uygula
+      if (scored.length < 5 && q.length >= 4) {
+        const seenIds = new Set(scored.map(x => x.player.id));
+        const maxDist = q.length >= 7 ? 2 : 1;
+
+        for (const p of STATE.players) {
+          if (seenIds.has(p.id)) continue;
+          const fullDist = levenshteinDistance(q, p.norm);
+          const tokenDist = Math.min(...p.tokens.map(t => levenshteinDistance(q, t)));
+          const bestDist = Math.min(fullDist, tokenDist);
+
+          if (bestDist <= maxDist) {
+            scored.push({ player: p, score: 40 - bestDist * 10 + (p.s ? 4 : 0) });
+          }
+        }
+      }
+
+      scored.sort((a, b) => b.score - a.score);
+
+      const seenNames = new Set();
+      const results = [];
+      for (const item of scored) {
+        if (seenNames.has(item.player.norm)) continue;
+        seenNames.add(item.player.norm);
+        results.push(item.player);
+        if (results.length >= limit) break;
+      }
+
+      return results;
+    }
+
     function setupPlayerAutocomplete() {
       const input = document.getElementById('playerGuessInput');
       const listEl = document.getElementById('autocompleteList');
 
       input.addEventListener('input', () => {
-        const q = normalizeText(input.value);
         STATE.selectedSuggestion = null;
-
-        if (q.length < 3) {
-          listEl.style.display = 'none';
-          return;
-        }
-
-        const seenNames = new Set();
-        const matches = STATE.players
-          .filter(p => normalizeText(p.n).includes(q))
-          .sort((a, b) => {
-            const aStarts = normalizeText(a.n).startsWith(q) ? 1 : 0;
-            const bStarts = normalizeText(b.n).startsWith(q) ? 1 : 0;
-            if (bStarts !== aStarts) return bStarts - aStarts;
-            return (b.s || 0) - (a.s || 0);
-          })
-          .filter(p => {
-            const normName = normalizeText(p.n);
-            if (seenNames.has(normName)) return false;
-            seenNames.add(normName);
-            return true;
-          })
-          .slice(0, 12);
+        const matches = searchPlayersSmart(input.value, 12);
 
         if (matches.length === 0) {
           listEl.style.display = 'none';
@@ -2721,7 +2847,7 @@
         const q = normalizeText(input.value);
         STATE.selectedSingleTeam = null;
 
-        if (q.length < 3) {
+        if (q.length < 2) {
           listEl.style.display = 'none';
           return;
         }
@@ -2773,7 +2899,7 @@
 
       input.addEventListener('input', () => {
         const q = normalizeText(input.value);
-        if (q.length < 3) {
+        if (q.length < 2) {
           listEl.style.display = 'none';
           return;
         }
@@ -2810,7 +2936,16 @@
       if (!raw) return;
 
       const normGuess = normalizeText(raw);
-      const candidates = STATE.players.filter(p => normalizeText(p.n) === normGuess);
+      const looseGuess = normalizeLoose(raw);
+      let candidates = STATE.players.filter(p => p.norm === normGuess || p.loose === looseGuess);
+
+      // Eğer kullanıcı "Odegaard" gibi tam soyad yazıp Enter'a bastıysa tek eşleşen oyuncuyu otomatik bul
+      if (candidates.length === 0) {
+        const smartTop = searchPlayersSmart(raw, 3);
+        if (smartTop.length > 0 && (smartTop[0].tokens.includes(normGuess) || levenshteinDistance(normGuess, smartTop[0].norm) <= 1)) {
+          candidates = STATE.players.filter(p => p.norm === smartTop[0].norm);
+        }
+      }
 
       input.value = '';
       STATE.selectedSuggestion = null;
@@ -2859,7 +2994,8 @@
       document.getElementById('gameScore').textContent = STATE.score;
 
       if (STATE.mode === 'coklu') {
-        document.getElementById('gameCombo').textContent = `${STATE.room.lastState?.round || 1}/3`;
+        const maxR = Number(STATE.room.lastState?.toplamRound || STATE.room.maxRounds || 7);
+        document.getElementById('gameCombo').textContent = `${STATE.room.lastState?.round || 1}/${maxR}`;
       } else if (STATE.mode === '54321') {
         const curStage = STATE.stages54321[STATE.currentStageIdx];
         document.getElementById('gameCombo').textContent = curStage ? `${curStage.requiredCount}P` : '-';
@@ -2891,7 +3027,7 @@
     }
 
     /* =========================================================================
-       MOD 2: 3-2-1 ÇOKLU OYUNCU 1v1 DÜELLO
+       MOD 2: 3-2-1 ÇOKLU OYUNCU 1v1 DÜELLO (5 / 7 / 10 ROUND)
        ========================================================================= */
     async function createRoom() {
       if (!STATE.apiUrl) {
@@ -2902,7 +3038,8 @@
         const res = await apiPost({
           action: 'odaKur',
           kullanici: STATE.user.username,
-          filtre: 'Hepsi'
+          filtre: 'Hepsi',
+          toplamRound: STATE.room.maxRounds
         });
         if (res && res.status === 'ok') {
           STATE.room.code = res.odaKodu;
@@ -2952,6 +3089,7 @@
 
     function openRoomWaitingUI(code) {
       document.getElementById('displayRoomCode').textContent = code;
+      document.getElementById('roomRoundBadge').textContent = `Round 1 / ${STATE.room.maxRounds}`;
       document.getElementById('roomHostName').textContent = STATE.room.rol === 'kurucu' ? STATE.user.username : '-';
       document.getElementById('roomGuestName').textContent = STATE.room.rol === 'misafir' ? STATE.user.username : 'Bekleniyor...';
       document.getElementById('secretTeamPicker').style.display = 'none';
@@ -2963,9 +3101,11 @@
 
     async function confirmSecretTeam() {
       const rawTeam = document.getElementById('secretTeamInput').value.trim();
-      const canonical = STATE.allClubs.find(c => normalizeText(c) === normalizeText(rawTeam));
+      const canonical = STATE.allClubs.find(
+        c => normalizeText(c) === normalizeText(rawTeam) || getClubCoreKey(c) === getClubCoreKey(rawTeam)
+      );
       if (!canonical) {
-        showToast('En az 3 harf yazarak listeden geçerli bir kulüp seçin.');
+        showToast('Listeden geçerli bir kulüp seçin.');
         return;
       }
 
@@ -3025,6 +3165,8 @@
     }
 
     function syncDuelRoomState(room) {
+      const maxRounds = Number(room.toplamRound || STATE.room.maxRounds || 7);
+
       if (room.durum === 'rakip_cikti' || room.durum === 'iptal') {
         clearInterval(STATE.room.pollInterval);
         clearAllGameTimers();
@@ -3037,7 +3179,7 @@
       if (room.durum === 'bekliyor' || room.durum === 'takim_secimi' || room.durum === 'ayni_takim_uyarisi') {
         clearAllGameTimers();
         switchScreen('roomLobbyScreen');
-        document.getElementById('roomRoundBadge').textContent = `Round ${room.round} / 3`;
+        document.getElementById('roomRoundBadge').textContent = `Round ${room.round} / ${maxRounds}`;
         document.getElementById('roomStateBadge').textContent = room.durum === 'bekliyor' ? 'Rakip Bekleniyor' : 'Gizli Takım Seçimi';
         document.getElementById('roomHostName').textContent = room.kurucu || '-';
         document.getElementById('roomGuestName').textContent = room.misafir || 'Bekleniyor...';
@@ -3074,7 +3216,7 @@
         document.getElementById('duelSideBLabel').textContent = '2. Oyuncu:';
         document.getElementById('duelHostInfo').textContent = `${room.kurucu} (${room.kurucuPuan}P)`;
         document.getElementById('duelGuestInfo').textContent = `${room.misafir} (${room.misafirPuan}P)`;
-        document.getElementById('duelRoundInfo').textContent = `Round ${room.round}/3`;
+        document.getElementById('duelRoundInfo').textContent = `Round ${room.round} / ${maxRounds}`;
         document.getElementById('commonLabelA').textContent = `${room.kurucu} Seçimi`;
         document.getElementById('commonLabelB').textContent = `${room.misafir} Seçimi`;
         document.getElementById('commonClubA').textContent = room.kurucuTakim;
@@ -3105,11 +3247,12 @@
         document.getElementById('duelRoundResultBox').style.display = 'block';
         document.getElementById('duelHostInfo').textContent = `${room.kurucu} (${room.kurucuPuan}P)`;
         document.getElementById('duelGuestInfo').textContent = `${room.misafir} (${room.misafirPuan}P)`;
+        document.getElementById('duelRoundInfo').textContent = `Round ${room.round} / ${maxRounds}`;
         document.getElementById('duelRoundResultTitle').textContent =
-          room.durum === 'round_bitti' ? `Round ${room.round} Tamamlandı!` : `Round ${room.round} Geçersiz!`;
+          room.durum === 'round_bitti' ? `Round ${room.round} / ${maxRounds} Tamamlandı!` : `Round ${room.round} Geçersiz!`;
         document.getElementById('duelRoundResultDesc').textContent = room.roundKazananlar || '';
         document.getElementById('nextDuelRoundBtn').textContent =
-          Number(room.round) >= 3 ? 'Maçı Bitir & Sonucu Gör' : 'Sonraki Rounda Geç';
+          Number(room.round) >= maxRounds ? 'Maçı Bitir & Sonucu Gör' : 'Sonraki Rounda Geç';
         return;
       }
 
@@ -3186,7 +3329,11 @@
 
     async function requestNextDuelRound() {
       try {
-        await apiPost({ action: 'sonrakiRound', odaKodu: STATE.room.code });
+        await apiPost({
+          action: 'sonrakiRound',
+          odaKodu: STATE.room.code,
+          toplamRound: STATE.room.maxRounds
+        });
       } catch (e) {}
     }
 
