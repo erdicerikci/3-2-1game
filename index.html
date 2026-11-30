@@ -827,7 +827,7 @@
           </div>
           <div class="mode-card" data-mode="54321" onclick="selectMode('54321', this)">
             <h3>🎯 5-4-3-2-1 <span class="mode-badge">Tekli</span></h3>
-            <p>Büyük kulüplerde sırasıyla 5, 4, 3, 2 ve 1 aynı uyruklu oyuncuyu 30'ar saniyede bul.</p>
+            <p>Büyük kulüplerde sırasıyla 5, 4, 3, 2 ve 1 aynı uyruklu oyuncuyu 75'er saniyede bul.</p>
           </div>
         </div>
       </div>
@@ -2534,8 +2534,8 @@
 
       STATE.currentStageIdx = idx;
       STATE.stageTransitioning = false;
-      STATE.maxTime = 30;
-      STATE.timeLeft = 30;
+      STATE.maxTime = 75;
+      STATE.timeLeft = 75;
 
       document.getElementById('sequential54321Container').style.display = 'flex';
       document.getElementById('guessBoxContainer').style.display = 'flex';
@@ -2663,7 +2663,7 @@
         .map(p => p.n);
 
       render54321CurrentStage();
-      showToast(`30 sn doldu! Kaçan cevaplar gösteriliyor...`);
+      showToast(`75 sn doldu! Kaçan cevaplar gösteriliyor...`);
 
       setTimeout(() => {
         start54321Stage(STATE.currentStageIdx + 1);
